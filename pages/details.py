@@ -12,13 +12,12 @@ poster = st.session_state.get("poster", None)
 if movie is None:
     st.error("No movie selected. Please go back.")
     if st.button("⬅ Back to Home"):
-        st.switch_page("app.py")   # change if your main file name differs
+        st.switch_page("Movie_Recommender.py")   
     st.stop()
 
-# Convert to normal row
 movie = movie.iloc[0]
 
-# Load dataset for similar movies
+# Load dataset 
 movies = pickle.load(open("movie_list.pkl", "rb"))
 similarity = pickle.load(open("sims.pkl", "rb"))
 
@@ -70,7 +69,7 @@ st.write(movie["cast"])
 
 
 
-#SIMILAR MOVIES CAROUSEL
+#Similar movie
 st.subheader("🎞️ Similar Movies")
 
 names, posters = recommend(movie["Series_Title"])
@@ -78,7 +77,6 @@ names, posters = recommend(movie["Series_Title"])
 # Outer container
 scroll_area = st.container()
 
-# Create horizontal columns dynamically
 cols = scroll_area.columns(len(names), gap="large")
 
 for i, col in enumerate(cols):
@@ -93,4 +91,5 @@ for i, col in enumerate(cols):
 
 # Back Button
 if st.button("⬅ Back to Home"):
-    st.switch_page("Movie_Recommender.py")   # rename to your main file name
+    st.switch_page("Movie_Recommender.py")   
+
