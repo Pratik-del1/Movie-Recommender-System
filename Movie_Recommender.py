@@ -31,7 +31,7 @@ if st.button("Show Recommendation"):
     st.session_state.show_recs = True
 
 
-#Display recommendations outside the button block
+#Display recommendations
 if st.session_state.show_recs:
 
     names, posters = recommend(selected_movie)
@@ -45,10 +45,11 @@ if st.session_state.show_recs:
         with col:
             st.image(posters[i], width=200)
 
-            #store a *single row* instead of a DataFrame slice
+            #store a single row
             if st.button(names[i], key=f"rec_btn_{i}"):
                 st.session_state["movie"] = movies[movies['Series_Title'] == names[i]]
                 st.session_state["poster"] = posters[i]
                 st.switch_page("pages/details.py")
+
 
 
